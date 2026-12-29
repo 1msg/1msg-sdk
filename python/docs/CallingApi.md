@@ -133,7 +133,10 @@ terminates as unanswered. Common Meta errors include Calling not enabled
 See the **Calling** tag overview for the full outbound flow and CPR limits.
 
 Trial / `subscriptionBlocked` → **403** plain text.
-Upstream failures often return HTTP 200 with `{ "response": { "error": "..." } }`.
+Upstream failures often return HTTP 200 with `{ "response": { "error": "<upstream message>" } }`.
+`Invalid API KEY` is used only when Meta/360 body actually indicates an
+invalid API key or token. Other upstream 401s (notably call permission
+`138006`) pass through `error.message` / `error_user_msg`.
 
 
 ### Example

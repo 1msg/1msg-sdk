@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **create_groups**
-> CreateGroups200Response create_groups(token)
+> CreateGroups200Response create_groups(token, create_groups_request)
 
 Create Group
 
@@ -25,6 +25,7 @@ Create Group
 ```python
 import one_msg_sdk
 from one_msg_sdk.models.create_groups200_response import CreateGroups200Response
+from one_msg_sdk.models.create_groups_request import CreateGroupsRequest
 from one_msg_sdk.rest import ApiException
 from pprint import pprint
 
@@ -50,10 +51,11 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = one_msg_sdk.GroupsApi(api_client)
     token = 'token_example' # str | JWT token or API key for authorization
+    create_groups_request = one_msg_sdk.CreateGroupsRequest() # CreateGroupsRequest | 
 
     try:
         # Create Group
-        api_response = api_instance.create_groups(token)
+        api_response = api_instance.create_groups(token, create_groups_request)
         print("The response of GroupsApi->create_groups:\n")
         pprint(api_response)
     except Exception as e:
@@ -68,6 +70,7 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **str**| JWT token or API key for authorization | 
+ **create_groups_request** | [**CreateGroupsRequest**](CreateGroupsRequest.md)|  | 
 
 ### Return type
 
@@ -79,7 +82,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -91,9 +94,13 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_groups_group_id**
-> Dict[str, object] create_groups_group_id(group_id, token)
+> Dict[str, object] create_groups_group_id(group_id, token, create_groups_group_id_request)
 
 Update Group Info
+
+Update group subject, description, and/or profile picture.
+Path `groupId` is the WABA group id (without `@g.us`).
+
 
 ### Example
 
@@ -101,6 +108,7 @@ Update Group Info
 
 ```python
 import one_msg_sdk
+from one_msg_sdk.models.create_groups_group_id_request import CreateGroupsGroupIdRequest
 from one_msg_sdk.rest import ApiException
 from pprint import pprint
 
@@ -127,10 +135,11 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     api_instance = one_msg_sdk.GroupsApi(api_client)
     group_id = '{{createdGroupId}}' # str | 
     token = 'token_example' # str | JWT token or API key for authorization
+    create_groups_group_id_request = {"subject":"Support team","description":"Customer support"} # CreateGroupsGroupIdRequest | 
 
     try:
         # Update Group Info
-        api_response = api_instance.create_groups_group_id(group_id, token)
+        api_response = api_instance.create_groups_group_id(group_id, token, create_groups_group_id_request)
         print("The response of GroupsApi->create_groups_group_id:\n")
         pprint(api_response)
     except Exception as e:
@@ -146,6 +155,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **group_id** | **str**|  | 
  **token** | **str**| JWT token or API key for authorization | 
+ **create_groups_group_id_request** | [**CreateGroupsGroupIdRequest**](CreateGroupsGroupIdRequest.md)|  | 
 
 ### Return type
 
@@ -157,7 +167,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -326,7 +336,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_groups_group_id**
-> Dict[str, object] get_groups_group_id(group_id, token)
+> Dict[str, object] get_groups_group_id(group_id, token, fields=fields)
 
 Get Group Info
 
@@ -362,10 +372,11 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     api_instance = one_msg_sdk.GroupsApi(api_client)
     group_id = '{{createdGroupId}}' # str | 
     token = 'token_example' # str | JWT token or API key for authorization
+    fields = 'fields_example' # str | Comma-separated group fields to return (optional)
 
     try:
         # Get Group Info
-        api_response = api_instance.get_groups_group_id(group_id, token)
+        api_response = api_instance.get_groups_group_id(group_id, token, fields=fields)
         print("The response of GroupsApi->get_groups_group_id:\n")
         pprint(api_response)
     except Exception as e:
@@ -381,6 +392,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **group_id** | **str**|  | 
  **token** | **str**| JWT token or API key for authorization | 
+ **fields** | **str**| Comma-separated group fields to return | [optional] 
 
 ### Return type
 
@@ -482,9 +494,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_groups**
-> Dict[str, object] list_groups(token)
+> Dict[str, object] list_groups(token, limit=limit, before=before, after=after)
 
 Get Groups List
+
+List WhatsApp groups for this channel. Paginate with `limit`, `before`, and `after`.
 
 ### Example
 
@@ -517,10 +531,13 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = one_msg_sdk.GroupsApi(api_client)
     token = 'token_example' # str | JWT token or API key for authorization
+    limit = 56 # int | Max groups to return (optional)
+    before = 'before_example' # str | Cursor for the previous page (optional)
+    after = 'after_example' # str | Cursor for the next page (optional)
 
     try:
         # Get Groups List
-        api_response = api_instance.list_groups(token)
+        api_response = api_instance.list_groups(token, limit=limit, before=before, after=after)
         print("The response of GroupsApi->list_groups:\n")
         pprint(api_response)
     except Exception as e:
@@ -535,6 +552,9 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **str**| JWT token or API key for authorization | 
+ **limit** | **int**| Max groups to return | [optional] 
+ **before** | **str**| Cursor for the previous page | [optional] 
+ **after** | **str**| Cursor for the next page | [optional] 
 
 ### Return type
 

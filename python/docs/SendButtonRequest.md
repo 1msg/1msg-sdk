@@ -5,9 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**phone** | **str** |  | [optional] 
+**phone** | **str** | Recipient phone with country code. Use phone or chatId. | [optional] 
+**chat_id** | **str** | Recipient chat ID (&#x60;phone@c.us&#x60;, group &#x60;@g.us&#x60;, or BSUID &#x60;@lid&#x60;). Use phone or chatId. | [optional] 
+**quoted_msg_id** | **str** | Optional Cloud API wamid to quote | [optional] 
 **body** | **str** |  | [optional] 
 **footer** | **str** |  | [optional] 
+**header** | **Dict[str, object]** | Optional interactive header (text/image/video/document) | [optional] 
+**buttons** | **List[object]** | Legacy alias for sections (&#x60;[{id,title}]&#x60;) | [optional] 
 **sections** | [**List[SendButtonRequestSectionsInner]**](SendButtonRequestSectionsInner.md) |  | [optional] 
 
 ## Example

@@ -18,9 +18,13 @@ Method | HTTP request | Description
 
 
 # **create_flows**
-> CreateGroups200Response create_flows(token, waba_account_id=waba_account_id)
+> CreateGroups200Response create_flows(token, create_flows_request, waba_account_id=waba_account_id)
 
 Create Flow
+
+Create a WhatsApp Flow (`name` + `categories` required).
+Currently returns HTTP 501 until the Meta Graph Flows rewrite is available.
+
 
 ### Example
 
@@ -28,6 +32,7 @@ Create Flow
 
 ```python
 import one_msg_sdk
+from one_msg_sdk.models.create_flows_request import CreateFlowsRequest
 from one_msg_sdk.models.create_groups200_response import CreateGroups200Response
 from one_msg_sdk.rest import ApiException
 from pprint import pprint
@@ -54,11 +59,12 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = one_msg_sdk.FlowsApi(api_client)
     token = 'token_example' # str | JWT token or API key for authorization
+    create_flows_request = {"name":"lead_form","categories":["LEAD_GENERATION"],"publish":false} # CreateFlowsRequest | 
     waba_account_id = '{{wabaAccountId}}' # str |  (optional)
 
     try:
         # Create Flow
-        api_response = api_instance.create_flows(token, waba_account_id=waba_account_id)
+        api_response = api_instance.create_flows(token, create_flows_request, waba_account_id=waba_account_id)
         print("The response of FlowsApi->create_flows:\n")
         pprint(api_response)
     except Exception as e:
@@ -73,6 +79,7 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **str**| JWT token or API key for authorization | 
+ **create_flows_request** | [**CreateFlowsRequest**](CreateFlowsRequest.md)|  | 
  **waba_account_id** | **str**|  | [optional] 
 
 ### Return type
@@ -85,7 +92,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -93,6 +100,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**501** | WhatsApp Flows are not available on this channel yet |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -582,9 +590,13 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_flows**
-> ListFlows200Response list_flows(token, waba_account_id=waba_account_id)
+> ListFlows200Response list_flows(token, waba_account_id=waba_account_id, fields=fields)
 
 List Flows
+
+List WhatsApp Flows for the WABA.
+Currently returns HTTP 501 until the Meta Graph Flows rewrite is available.
+
 
 ### Example
 
@@ -619,10 +631,11 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     api_instance = one_msg_sdk.FlowsApi(api_client)
     token = 'token_example' # str | JWT token or API key for authorization
     waba_account_id = '{{wabaAccountId}}' # str |  (optional)
+    fields = 'fields_example' # str | Comma-separated Flow fields to return (optional)
 
     try:
         # List Flows
-        api_response = api_instance.list_flows(token, waba_account_id=waba_account_id)
+        api_response = api_instance.list_flows(token, waba_account_id=waba_account_id, fields=fields)
         print("The response of FlowsApi->list_flows:\n")
         pprint(api_response)
     except Exception as e:
@@ -638,6 +651,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **str**| JWT token or API key for authorization | 
  **waba_account_id** | **str**|  | [optional] 
+ **fields** | **str**| Comma-separated Flow fields to return | [optional] 
 
 ### Return type
 
@@ -657,13 +671,18 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**501** | WhatsApp Flows are not available on this channel yet |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **patch_flows_flow_id_assets**
-> PatchFlowsFlowIdAssets200Response patch_flows_flow_id_assets(flow_id, token, waba_account_id=waba_account_id)
+> PatchFlowsFlowIdAssets200Response patch_flows_flow_id_assets(flow_id, token, patch_flows_flow_id_assets_request, waba_account_id=waba_account_id)
 
 Update Flow Structure
+
+Replace the Flow JSON document (`flowJson`).
+Currently returns HTTP 501 until the Meta Graph Flows rewrite is available.
+
 
 ### Example
 
@@ -672,6 +691,7 @@ Update Flow Structure
 ```python
 import one_msg_sdk
 from one_msg_sdk.models.patch_flows_flow_id_assets200_response import PatchFlowsFlowIdAssets200Response
+from one_msg_sdk.models.patch_flows_flow_id_assets_request import PatchFlowsFlowIdAssetsRequest
 from one_msg_sdk.rest import ApiException
 from pprint import pprint
 
@@ -698,11 +718,12 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     api_instance = one_msg_sdk.FlowsApi(api_client)
     flow_id = 'flow_id_example' # str | Flow ID
     token = 'token_example' # str | JWT token or API key for authorization
+    patch_flows_flow_id_assets_request = one_msg_sdk.PatchFlowsFlowIdAssetsRequest() # PatchFlowsFlowIdAssetsRequest | 
     waba_account_id = '{{wabaAccountId}}' # str |  (optional)
 
     try:
         # Update Flow Structure
-        api_response = api_instance.patch_flows_flow_id_assets(flow_id, token, waba_account_id=waba_account_id)
+        api_response = api_instance.patch_flows_flow_id_assets(flow_id, token, patch_flows_flow_id_assets_request, waba_account_id=waba_account_id)
         print("The response of FlowsApi->patch_flows_flow_id_assets:\n")
         pprint(api_response)
     except Exception as e:
@@ -718,6 +739,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **flow_id** | **str**| Flow ID | 
  **token** | **str**| JWT token or API key for authorization | 
+ **patch_flows_flow_id_assets_request** | [**PatchFlowsFlowIdAssetsRequest**](PatchFlowsFlowIdAssetsRequest.md)|  | 
  **waba_account_id** | **str**|  | [optional] 
 
 ### Return type
@@ -730,7 +752,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -738,13 +760,18 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**501** | WhatsApp Flows are not available on this channel yet |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **patch_flows_flow_id_metadata**
-> Dict[str, object] patch_flows_flow_id_metadata(flow_id, token, waba_account_id=waba_account_id)
+> Dict[str, object] patch_flows_flow_id_metadata(flow_id, token, patch_flows_flow_id_metadata_request, waba_account_id=waba_account_id)
 
 Update Flow Metadata
+
+Update Flow `name`, `categories`, and/or `endpointUri`.
+Currently returns HTTP 501 until the Meta Graph Flows rewrite is available.
+
 
 ### Example
 
@@ -752,6 +779,7 @@ Update Flow Metadata
 
 ```python
 import one_msg_sdk
+from one_msg_sdk.models.patch_flows_flow_id_metadata_request import PatchFlowsFlowIdMetadataRequest
 from one_msg_sdk.rest import ApiException
 from pprint import pprint
 
@@ -778,11 +806,12 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     api_instance = one_msg_sdk.FlowsApi(api_client)
     flow_id = 'flow_id_example' # str | Flow ID
     token = 'token_example' # str | JWT token or API key for authorization
+    patch_flows_flow_id_metadata_request = one_msg_sdk.PatchFlowsFlowIdMetadataRequest() # PatchFlowsFlowIdMetadataRequest | 
     waba_account_id = '{{wabaAccountId}}' # str |  (optional)
 
     try:
         # Update Flow Metadata
-        api_response = api_instance.patch_flows_flow_id_metadata(flow_id, token, waba_account_id=waba_account_id)
+        api_response = api_instance.patch_flows_flow_id_metadata(flow_id, token, patch_flows_flow_id_metadata_request, waba_account_id=waba_account_id)
         print("The response of FlowsApi->patch_flows_flow_id_metadata:\n")
         pprint(api_response)
     except Exception as e:
@@ -798,6 +827,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **flow_id** | **str**| Flow ID | 
  **token** | **str**| JWT token or API key for authorization | 
+ **patch_flows_flow_id_metadata_request** | [**PatchFlowsFlowIdMetadataRequest**](PatchFlowsFlowIdMetadataRequest.md)|  | 
  **waba_account_id** | **str**|  | [optional] 
 
 ### Return type
@@ -810,7 +840,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -818,6 +848,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**501** | WhatsApp Flows are not available on this channel yet |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

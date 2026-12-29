@@ -7,11 +7,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | [**SendContactRequestContactsInnerName**](SendContactRequestContactsInnerName.md) |  | [optional] 
 **birthday** | **str** |  | [optional] 
-**addresses** | **List[object]** |  | [optional] 
-**emails** | **List[object]** |  | [optional] 
+**addresses** | **List[Dict[str, object]]** |  | [optional] 
+**emails** | **List[Dict[str, object]]** |  | [optional] 
 **org** | [**SendContactRequestContactsInnerOrg**](SendContactRequestContactsInnerOrg.md) |  | [optional] 
 **phones** | [**List[SendContactRequestContactsInnerPhonesInner]**](SendContactRequestContactsInnerPhonesInner.md) |  | [optional] 
-**urls** | **List[object]** |  | [optional] 
+**urls** | **List[Dict[str, object]]** |  | [optional] 
 
 ## Example
 

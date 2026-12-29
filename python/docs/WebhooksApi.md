@@ -13,7 +13,39 @@ Method | HTTP request | Description
 
 Get webhook URL
 
-Returns the configured client webhook URL for this channel.
+Return the webhook URL(s) currently configured for this channel, plus delivery
+status for each URL.
+
+`webhookUrl` is a string when a single URL is set, an array of strings when
+multiple URLs are configured, or `null` if none is set.
+
+**Prefer `webhookStatuses`.** The circuit breaker is per URL, not per channel.
+If 1 of 4 URLs is sticky-disabled, that URL is skipped; the other three still
+receive events. Send/receive are not affected.
+
+Channel-level `haveDisabledWebhooks`, `circuitState`, `reason`, `fails`,
+`trips`, and timestamps are a compatibility summary of **one** URL (the first
+sticky-disabled URL, else the first configured URL). They are not "the channel
+is dead".
+
+- `haveDisabledWebhooks` — `true` when **at least one** URL in `webhookUrl` is
+  sticky auto-disabled. Live URLs still get events.
+- `circuitState` — compressed scalar for that same primary URL:
+  `ok` | `degraded` | `open` | `half_open` | `disabled`.
+- `disabledWebhooks` — currently configured URLs that are sticky-disabled
+  (subset of `webhookUrl`).
+- `webhookStatuses` — one row per currently configured URL. Use this array
+  to see which endpoints are live vs skipped.
+- `fails` / `trips` / `firstFailAt` — **diagnostics for support**, not product
+  UI. `fails` = failures in a rolling ~10 minute window (not lifetime).
+  `trips` = failed recovery probes on the 15 min → 1 h → 6 h schedule (sticky
+  disable after 3). Clients can ignore these and use `webhookStatuses` +
+  `disabledWebhooks` only.
+
+Sticky disable skips delivery; it does not unconfigure the URL (it stays in
+`webhookUrl`). Re-enable with `POST /webhook` or `POST /settings`. Those
+endpoints **replace** the whole list — with multiple URLs, send the full array.
+
 
 ### Example
 
@@ -83,23 +115,32 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Current webhook URL |  -  |
+**200** | Current webhook URL and per-URL circuit status |  -  |
 **401** | Invalid or missing authentication token |  -  |
 **500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **set_webhook**
-> Dict[str, object] set_webhook(token, get_webhook200_response=get_webhook200_response)
+> SetWebhook200Response set_webhook(token, set_webhook_request)
 
 Set webhook URL
 
-Configure the client webhook URL for inbound events.
+Set the client webhook URL that receives inbound events for this channel.
 
-WhatsApp **Calling** events (`field=calls`) are forwarded as passthrough
-payloads with `type: "calls"` and `instanceId` (connect / status / terminate).
-Call permission replies arrive on the normal messages path
-(`call_permission_reply`). Details: **Calling** tag.
+**Replaces** the stored webhook list (it does not append). To deliver the same
+events to several endpoints, pass an array in `webhookUrl` (max 5) or use
+`POST /settings`. With several URLs already configured, posting only the
+disabled URL **drops the others** — send the complete array to re-enable one
+of many.
+
+Incoming payloads include messages, delivery ACKs, group updates, coexistence
+echoes, and calling events. WhatsApp Calling payloads (`type: "calls"`) are
+documented under the **Calling** tag. Call permission replies arrive on the
+normal messages path (`call_permission_reply`).
+
+Repeating `POST /webhook` with the same URL(s) clears an auto-disable (self-serve
+re-enable). Send/receive are not affected by webhook auto-disable.
 
 
 ### Example
@@ -108,7 +149,8 @@ Call permission replies arrive on the normal messages path
 
 ```python
 import one_msg_sdk
-from one_msg_sdk.models.get_webhook200_response import GetWebhook200Response
+from one_msg_sdk.models.set_webhook200_response import SetWebhook200Response
+from one_msg_sdk.models.set_webhook_request import SetWebhookRequest
 from one_msg_sdk.rest import ApiException
 from pprint import pprint
 
@@ -134,11 +176,11 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = one_msg_sdk.WebhooksApi(api_client)
     token = 'token_example' # str | JWT token or API key for authorization
-    get_webhook200_response = one_msg_sdk.GetWebhook200Response() # GetWebhook200Response |  (optional)
+    set_webhook_request = {"webhookUrl":"https://example.com/webhook"} # SetWebhookRequest | 
 
     try:
         # Set webhook URL
-        api_response = api_instance.set_webhook(token, get_webhook200_response=get_webhook200_response)
+        api_response = api_instance.set_webhook(token, set_webhook_request)
         print("The response of WebhooksApi->set_webhook:\n")
         pprint(api_response)
     except Exception as e:
@@ -153,11 +195,11 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **str**| JWT token or API key for authorization | 
- **get_webhook200_response** | [**GetWebhook200Response**](GetWebhook200Response.md)|  | [optional] 
+ **set_webhook_request** | [**SetWebhookRequest**](SetWebhookRequest.md)|  | 
 
 ### Return type
 
-**Dict[str, object]**
+[**SetWebhook200Response**](SetWebhook200Response.md)
 
 ### Authorization
 

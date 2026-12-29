@@ -5,8 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**body** | **str** |  | [optional] 
-**params** | **List[object]** |  | 
+**body** | **str** | Text shown above the carousel | [optional] 
+**cards** | **List[Dict[str, object]]** | Preferred. 2–10 carousel cards. | [optional] 
+**params** | **List[object]** | Template-like alternative — include a CAROUSEL component with cards | [optional] 
 **quoted_msg_id** | **str** |  | [optional] 
 **chat_id** | **str** |  | [optional] 
 **phone** | **int** |  | [optional] 

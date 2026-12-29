@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** |  | [optional] 
-**category** | **str** |  | [optional] 
-**language** | **str** |  | [optional] 
-**components** | **List[Dict[str, object]]** |  | [optional] 
+**name** | **str** | Template name | [optional] 
+**category** | **str** | MARKETING, UTILITY, or AUTHENTICATION | [optional] 
+**language** | **str** | Template language code (e.g. en_US) | [optional] 
+**components** | **List[Dict[str, object]]** | Template components (HEADER, BODY, FOOTER, BUTTONS, CAROUSEL) | [optional] 
 
 ## Example
 

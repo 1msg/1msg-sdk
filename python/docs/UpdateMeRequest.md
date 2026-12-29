@@ -5,13 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**about** | **str** | Profile About section | [optional] 
-**address** | **str** |  | [optional] 
+**about** | **str** | Profile About section (WhatsApp status text) | [optional] 
+**address** | **str** | Business address shown on the profile | [optional] 
 **description** | **str** | Business description (max 256 characters) | [optional] 
-**email** | **str** |  | [optional] 
+**email** | **str** | Business email shown on the profile | [optional] 
 **vertical** | **str** | Industry of the business | [optional] 
 **photo** | **str** | HTTPS URL or data:image/...;base64,... payload | [optional] 
-**websites** | **List[str]** |  | [optional] 
+**websites** | **List[str]** | Business website URLs | [optional] 
 
 ## Example
 

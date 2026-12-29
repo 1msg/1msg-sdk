@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**phone** | **str** |  | [optional] 
+**phone** | **str** | E.164 phone (&#x60;+79181976551&#x60;). Not a timestamp. | [optional] 
 **type** | **str** |  | [optional] 
 **wa_id** | **str** |  | [optional] 
 

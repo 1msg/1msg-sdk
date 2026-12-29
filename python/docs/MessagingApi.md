@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**send_button**](MessagingApi.md#send_button) | **POST** /sendButton | Send Reply Buttons Message
 [**send_carousel**](MessagingApi.md#send_carousel) | **POST** /sendCarousel | Send Carousel
 [**send_contact**](MessagingApi.md#send_contact) | **POST** /sendContact | Send a Contact
+[**send_contact_info**](MessagingApi.md#send_contact_info) | **POST** /sendContactInfo | Request the user&#39;s phone number
 [**send_cta_url**](MessagingApi.md#send_cta_url) | **POST** /sendCtaUrl | Send CTA URL interactive message
 [**send_file**](MessagingApi.md#send_file) | **POST** /sendFile | Send a File
 [**send_flow**](MessagingApi.md#send_flow) | **POST** /sendFlow | Send WhatsApp Flow Message
@@ -114,9 +115,16 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_upload_media**
-> create_upload_media(token, request_body=request_body)
+> CreateUploadMedia200Response create_upload_media(token, create_upload_media_request)
 
 Upload media
+
+Upload a file to WhatsApp media storage and get a numeric `mediaId`
+for later use with `send_file` / `send_sticker` (`mediaId` field, not `body`).
+
+Pass the file as `body` **or** `url` — an HTTP(S) URL or a base64 data URI.
+The `mediaId` in the response is a numeric string (keep it as a string).
+
 
 ### Example
 
@@ -124,6 +132,8 @@ Upload media
 
 ```python
 import one_msg_sdk
+from one_msg_sdk.models.create_upload_media200_response import CreateUploadMedia200Response
+from one_msg_sdk.models.create_upload_media_request import CreateUploadMediaRequest
 from one_msg_sdk.rest import ApiException
 from pprint import pprint
 
@@ -149,11 +159,13 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = one_msg_sdk.MessagingApi(api_client)
     token = 'token_example' # str | JWT token or API key for authorization
-    request_body = None # Dict[str, object] |  (optional)
+    create_upload_media_request = {"body":"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"} # CreateUploadMediaRequest | 
 
     try:
         # Upload media
-        api_instance.create_upload_media(token, request_body=request_body)
+        api_response = api_instance.create_upload_media(token, create_upload_media_request)
+        print("The response of MessagingApi->create_upload_media:\n")
+        pprint(api_response)
     except Exception as e:
         print("Exception when calling MessagingApi->create_upload_media: %s\n" % e)
 ```
@@ -166,11 +178,11 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **str**| JWT token or API key for authorization | 
- **request_body** | [**Dict[str, object]**](object.md)|  | [optional] 
+ **create_upload_media_request** | [**CreateUploadMediaRequest**](CreateUploadMediaRequest.md)|  | 
 
 ### Return type
 
-void (empty response body)
+[**CreateUploadMedia200Response**](CreateUploadMedia200Response.md)
 
 ### Authorization
 
@@ -179,7 +191,7 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 ### HTTP response details
 
@@ -448,9 +460,13 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_messages**
-> ListMessages200Response list_messages(token)
+> ListMessages200Response list_messages(token, chat_id=chat_id, limit=limit, last=last, last_message_number=last_message_number, first_message_number=first_message_number, min_time=min_time, max_time=max_time, msg_id=msg_id)
 
 Get messages list
+
+List stored chat history for this channel (requires history storage).
+Filter with `chatId`, `limit`, `last`, message numbers, or time bounds.
+
 
 ### Example
 
@@ -484,10 +500,18 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = one_msg_sdk.MessagingApi(api_client)
     token = 'token_example' # str | JWT token or API key for authorization
+    chat_id = 'chat_id_example' # str | Filter messages for one chat (`phone@c.us`, group `@g.us`, or BSUID `@lid`) (optional)
+    limit = 56 # int | Max rows to return (default 100) (optional)
+    last = True # bool | If true, return the latest messages (DESC). Default false. (optional)
+    last_message_number = 56 # int |  (optional)
+    first_message_number = 56 # int |  (optional)
+    min_time = 56 # int | Unix timestamp lower bound (optional)
+    max_time = 56 # int | Unix timestamp upper bound (optional)
+    msg_id = 'msg_id_example' # str | Filter by stored message id (optional)
 
     try:
         # Get messages list
-        api_response = api_instance.list_messages(token)
+        api_response = api_instance.list_messages(token, chat_id=chat_id, limit=limit, last=last, last_message_number=last_message_number, first_message_number=first_message_number, min_time=min_time, max_time=max_time, msg_id=msg_id)
         print("The response of MessagingApi->list_messages:\n")
         pprint(api_response)
     except Exception as e:
@@ -502,6 +526,14 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **str**| JWT token or API key for authorization | 
+ **chat_id** | **str**| Filter messages for one chat (&#x60;phone@c.us&#x60;, group &#x60;@g.us&#x60;, or BSUID &#x60;@lid&#x60;) | [optional] 
+ **limit** | **int**| Max rows to return (default 100) | [optional] 
+ **last** | **bool**| If true, return the latest messages (DESC). Default false. | [optional] 
+ **last_message_number** | **int**|  | [optional] 
+ **first_message_number** | **int**|  | [optional] 
+ **min_time** | **int**| Unix timestamp lower bound | [optional] 
+ **max_time** | **int**| Unix timestamp upper bound | [optional] 
+ **msg_id** | **str**| Filter by stored message id | [optional] 
 
 ### Return type
 
@@ -792,7 +824,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **send_carousel**
-> MessageSentResponse send_carousel(token, params, body=body, quoted_msg_id=quoted_msg_id, chat_id=chat_id, phone=phone)
+> MessageSentResponse send_carousel(token, body=body, cards=cards, params=params, quoted_msg_id=quoted_msg_id, chat_id=chat_id, phone=phone)
 
 Send Carousel
 
@@ -806,7 +838,33 @@ The message structure in /sendCarousel is largely similar to sending a template.
 explicitly specify all elements that are created in advance when working with templates. This is because the message 
 is sent without using a template.
 
-In /sendCarousel, for sending a Catalog Carousel there can be either 1 URL button or one or more quick reply buttons.
+In /sendCarousel, for a Catalog Carousel there can be either 1 URL button or one or more quick reply buttons.
+
+Prefer the simple `cards` array (2–10 cards). Each card needs a header media/product
+plus a CTA URL or quick-reply buttons. Example:
+
+```json
+{
+  "phone": "79001234567",
+  "body": "Pick a product",
+  "cards": [
+    {
+      "header": { "type": "image", "image": { "link": "https://example.com/1.jpg" } },
+      "body": { "text": "Card one" },
+      "type": "cta_url",
+      "action": { "name": "cta_url", "parameters": { "url": "https://example.com/p1", "display_text": "Open" } }
+    },
+    {
+      "header": { "type": "image", "image": { "link": "https://example.com/2.jpg" } },
+      "body": { "text": "Card two" },
+      "type": "cta_url",
+      "action": { "name": "cta_url", "parameters": { "url": "https://example.com/p2", "display_text": "Open" } }
+    }
+  ]
+}
+```
+
+`params` with a `CAROUSEL` component is the template-like alternative.
 
 
 ### Example
@@ -841,15 +899,16 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = one_msg_sdk.MessagingApi(api_client)
     token = 'token_example' # str | JWT token or API key for authorization
-    params = None # List[object] | Required. Template-like structure (same as sendTemplate params). Must include a CAROUSEL component and its cards.  Structure: - params[] item with type CAROUSEL and cards (2..10) - cards[] item:   - components[] items:     - header: parameters[0] with type image/video/product       - image: {\\\"image\\\": {\\\"link\\\": \\\"https://...\\\"}}       - video: {\\\"video\\\": {\\\"link\\\": \\\"https://...\\\"}}       - product: {\\\"product\\\": {\\\"catalog_id\\\": \\\"...\\\", \\\"product_retailer_id\\\": \\\"...\\\"}}     - button: sub_type url or quick_reply       - url: parameters {\\\"text\\\": \\\"Button\\\", \\\"url\\\": \\\"https://...\\\"}       - quick_reply: parameters[] of {\\\"id\\\": \\\"...\\\", \\\"text\\\": \\\"...\\\"} 
     body = 'body_example' # str | Text shown above the carousel. Optional. If omitted and params include a body component, the body will be taken from params. (optional)
+    cards = [one_msg_sdk.Dict[str, object]()] # List[Dict[str, object]] | Preferred. 2–10 carousel cards (header + body + CTA or quick replies). (optional)
+    params = None # List[object] | Required. Template-like structure (same as sendTemplate params). Must include a CAROUSEL component and its cards.  Structure: - params[] item with type CAROUSEL and cards (2..10) - cards[] item:   - components[] items:     - header: parameters[0] with type image/video/product       - image: {\\\"image\\\": {\\\"link\\\": \\\"https://...\\\"}}       - video: {\\\"video\\\": {\\\"link\\\": \\\"https://...\\\"}}       - product: {\\\"product\\\": {\\\"catalog_id\\\": \\\"...\\\", \\\"product_retailer_id\\\": \\\"...\\\"}}     - button: sub_type url or quick_reply       - url: parameters {\\\"text\\\": \\\"Button\\\", \\\"url\\\": \\\"https://...\\\"}       - quick_reply: parameters[] of {\\\"id\\\": \\\"...\\\", \\\"text\\\": \\\"...\\\"}  (optional)
     quoted_msg_id = 'quoted_msg_id_example' # str | Quoted message ID (Cloud API) (optional)
     chat_id = 'chat_id_example' # str | Required if phone is not set. Chat ID from the message list. Examples: 12020721369@c.us or 120363046942338209@g.us(group) (optional)
     phone = 56 # int | Required if chatId is not set. A phone number starting with the country code. USA example: 12020721369. (optional)
 
     try:
         # Send Carousel
-        api_response = api_instance.send_carousel(token, params, body=body, quoted_msg_id=quoted_msg_id, chat_id=chat_id, phone=phone)
+        api_response = api_instance.send_carousel(token, body=body, cards=cards, params=params, quoted_msg_id=quoted_msg_id, chat_id=chat_id, phone=phone)
         print("The response of MessagingApi->send_carousel:\n")
         pprint(api_response)
     except Exception as e:
@@ -864,8 +923,9 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **str**| JWT token or API key for authorization | 
- **params** | [**List[object]**](object.md)| Required. Template-like structure (same as sendTemplate params). Must include a CAROUSEL component and its cards.  Structure: - params[] item with type CAROUSEL and cards (2..10) - cards[] item:   - components[] items:     - header: parameters[0] with type image/video/product       - image: {\\\&quot;image\\\&quot;: {\\\&quot;link\\\&quot;: \\\&quot;https://...\\\&quot;}}       - video: {\\\&quot;video\\\&quot;: {\\\&quot;link\\\&quot;: \\\&quot;https://...\\\&quot;}}       - product: {\\\&quot;product\\\&quot;: {\\\&quot;catalog_id\\\&quot;: \\\&quot;...\\\&quot;, \\\&quot;product_retailer_id\\\&quot;: \\\&quot;...\\\&quot;}}     - button: sub_type url or quick_reply       - url: parameters {\\\&quot;text\\\&quot;: \\\&quot;Button\\\&quot;, \\\&quot;url\\\&quot;: \\\&quot;https://...\\\&quot;}       - quick_reply: parameters[] of {\\\&quot;id\\\&quot;: \\\&quot;...\\\&quot;, \\\&quot;text\\\&quot;: \\\&quot;...\\\&quot;}  | 
  **body** | **str**| Text shown above the carousel. Optional. If omitted and params include a body component, the body will be taken from params. | [optional] 
+ **cards** | [**List[Dict[str, object]]**](Dict[str, object].md)| Preferred. 2–10 carousel cards (header + body + CTA or quick replies). | [optional] 
+ **params** | [**List[object]**](object.md)| Required. Template-like structure (same as sendTemplate params). Must include a CAROUSEL component and its cards.  Structure: - params[] item with type CAROUSEL and cards (2..10) - cards[] item:   - components[] items:     - header: parameters[0] with type image/video/product       - image: {\\\&quot;image\\\&quot;: {\\\&quot;link\\\&quot;: \\\&quot;https://...\\\&quot;}}       - video: {\\\&quot;video\\\&quot;: {\\\&quot;link\\\&quot;: \\\&quot;https://...\\\&quot;}}       - product: {\\\&quot;product\\\&quot;: {\\\&quot;catalog_id\\\&quot;: \\\&quot;...\\\&quot;, \\\&quot;product_retailer_id\\\&quot;: \\\&quot;...\\\&quot;}}     - button: sub_type url or quick_reply       - url: parameters {\\\&quot;text\\\&quot;: \\\&quot;Button\\\&quot;, \\\&quot;url\\\&quot;: \\\&quot;https://...\\\&quot;}       - quick_reply: parameters[] of {\\\&quot;id\\\&quot;: \\\&quot;...\\\&quot;, \\\&quot;text\\\&quot;: \\\&quot;...\\\&quot;}  | [optional] 
  **quoted_msg_id** | **str**| Quoted message ID (Cloud API) | [optional] 
  **chat_id** | **str**| Required if phone is not set. Chat ID from the message list. Examples: 12020721369@c.us or 120363046942338209@g.us(group) | [optional] 
  **phone** | **int**| Required if chatId is not set. A phone number starting with the country code. USA example: 12020721369. | [optional] 
@@ -900,6 +960,21 @@ Name | Type | Description  | Notes
 
 Send a Contact
 
+Send a WhatsApp contact card.
+
+Preferred simple body (legacy-compatible):
+
+```json
+{
+  "phone": "79001234567",
+  "contact": { "name": "Lida", "phone": "+79181976551" }
+}
+```
+
+Cloud API shape also works: `contacts` is an array of objects with
+`name.formatted_name` and `phones[].phone` (E.164 string, **not** a timestamp).
+
+
 ### Example
 
 * Api Key Authentication (tokenAuth):
@@ -933,7 +1008,7 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = one_msg_sdk.MessagingApi(api_client)
     token = 'token_example' # str | JWT token or API key for authorization
-    send_contact_request = {"phone":"{{testPhone}}","contacts":[{"name":{"formatted_name":"John Doe","first_name":"John","last_name":"Doe","middle_name":"","suffix":"","prefix":""},"birthday":"","addresses":[],"emails":[],"org":{"company":"","department":"","title":""},"phones":[{"phone":"+1234567890","type":"HOME","wa_id":""}],"urls":[]}]} # SendContactRequest |  (optional)
+    send_contact_request = {"phone":"{{testPhone}}","contact":{"name":"John Doe","phone":"+1234567890"}} # SendContactRequest |  (optional)
 
     try:
         # Send a Contact
@@ -953,6 +1028,152 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **str**| JWT token or API key for authorization | 
  **send_contact_request** | [**SendContactRequest**](SendContactRequest.md)|  | [optional] 
+
+### Return type
+
+[**MessageSentResponse**](MessageSentResponse.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Message sent successfully |  -  |
+**400** | Invalid request parameters |  -  |
+**401** | Invalid or missing authentication token |  -  |
+**429** | Rate limit exceeded |  -  |
+**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **send_contact_info**
+> MessageSentResponse send_contact_info(token, send_contact_info_request=send_contact_info_request)
+
+Request the user's phone number
+
+Send a service-window interactive message that asks the WhatsApp user to share
+their phone number (`request_contact_info`).
+
+Use this when you only know the user by BSUID (WhatsApp username) and the
+24-hour customer service window is open. Outside that window, create a
+UTILITY or MARKETING template with a `REQUEST_CONTACT_INFO` button
+(`POST /addTemplate`) and send it with `POST /sendTemplate`.
+
+`body` is the text shown above the button (1–1024 characters). WhatsApp
+chooses the button label. This method has no button-text field — do not send
+one.
+
+```json
+{
+  "bsuid": "US.13491208655302741918",
+  "body": "Please share your phone number so we can reach you."
+}
+```
+
+`phone`, `chatId` (`…@c.us`, `…@lid`, `…@username`), or `bsuid` identifies
+the recipient. One of them is enough.
+
+After Meta accepts the send, the outgoing webhook and stored history message
+use this same text as `messages[].body` (`type: interactive`).
+
+When the user taps the button, Meta sends an inbound `contacts` message.
+The sender stays the BSUID. The shared number is on the card with
+`origin: contact_request`. We write that phone onto the existing BSUID
+contact automatically — there is no separate “link phone” call.
+
+```json
+{
+  "contacts": [
+    {
+      "profile": { "name": "Ada", "username": "ada" },
+      "user_id": "US.13491208655302741918"
+    }
+  ],
+  "messages": [
+    {
+      "from_user_id": "US.13491208655302741918",
+      "type": "contacts",
+      "contacts": [
+        {
+          "origin": "contact_request",
+          "phones": [{ "phone": "+1 202-555-0123", "wa_id": "12025550123" }]
+        }
+      ]
+    }
+  ]
+}
+```
+
+The stored inbound message body is the digits (`12025550123`).
+
+If Meta later includes a phone on an ordinary message or status for that
+same BSUID (`wa_id`, `from`, or `recipient_id`, together with `user_id` /
+`recipient_user_id`), that phone is merged onto the same contact. A contact
+card the user forwards (`origin` other than `contact_request`) is someone
+else's number and is not stored as this sender's phone.
+
+
+### Example
+
+* Api Key Authentication (tokenAuth):
+
+```python
+import one_msg_sdk
+from one_msg_sdk.models.message_sent_response import MessageSentResponse
+from one_msg_sdk.models.send_contact_info_request import SendContactInfoRequest
+from one_msg_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.1msg.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = one_msg_sdk.Configuration(
+    host = "https://api.1msg.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: tokenAuth
+configuration.api_key['tokenAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['tokenAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with one_msg_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = one_msg_sdk.MessagingApi(api_client)
+    token = 'token_example' # str | JWT token or API key for authorization
+    send_contact_info_request = {"bsuid":"US.13491208655302741918","body":"Please share your phone number so we can reach you."} # SendContactInfoRequest |  (optional)
+
+    try:
+        # Request the user's phone number
+        api_response = api_instance.send_contact_info(token, send_contact_info_request=send_contact_info_request)
+        print("The response of MessagingApi->send_contact_info:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MessagingApi->send_contact_info: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **token** | **str**| JWT token or API key for authorization | 
+ **send_contact_info_request** | [**SendContactInfoRequest**](SendContactInfoRequest.md)|  | [optional] 
 
 ### Return type
 
@@ -1555,7 +1776,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **send_message**
-> MessageSentResponse send_message(token, body, quoted_msg_id=quoted_msg_id, chat_id=chat_id, phone=phone)
+> MessageSentResponse send_message(token, body, quoted_msg_id=quoted_msg_id, chat_id=chat_id, phone=phone, category=category, direct_send=direct_send)
 
 Send a Message
 
@@ -1565,6 +1786,22 @@ is disconnected from the Internet or authorization is not passed.
 
 Only one of two parameters is needed to determine the destination - chatId or phone.
 
+Direct Send is in beta. Meta has not enabled it on every business portfolio,
+so `category` and `directSend` are a beta option: watch delivery errors before
+relying on them.
+
+Set `category` to `utility` or `authentication` to send outside the 24-hour
+window as a Meta Direct Send template instead of the 1MSG marketing
+auto-template. `authentication` is part of that beta and is not recommended.
+`directSend.serviceFirst: true` tries a free service message
+first and uses Direct Send only when Meta rejects it because the window is
+closed (131047). `directSend.templateName` is only valid with `utility`
+(`^[a-z0-9_]+$`, max 512). Direct Send text is limited to 1024 characters.
+Without `templateName`, the first unseen phrase may be delivered as Meta's
+onboarding template. A named template does not guarantee delivery — wait for
+webhook errors 131000 or 132021. An open 24-hour window is still billed as
+utility when `category` is set and `serviceFirst` is not true.
+
 
 ### Example
 
@@ -1573,6 +1810,7 @@ Only one of two parameters is needed to determine the destination - chatId or ph
 ```python
 import one_msg_sdk
 from one_msg_sdk.models.message_sent_response import MessageSentResponse
+from one_msg_sdk.models.send_message_request_direct_send import SendMessageRequestDirectSend
 from one_msg_sdk.rest import ApiException
 from pprint import pprint
 
@@ -1600,12 +1838,14 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     token = 'token_example' # str | JWT token or API key for authorization
     body = 'body_example' # str | Message text, UTF-8 or UTF-16 string with emoji
     quoted_msg_id = 'quoted_msg_id_example' # str | Message ID to quote/reply to (Cloud API wamid) (optional)
-    chat_id = 'chat_id_example' # str | Chat ID in format: phone@c.us (individual) or phone@g.us (group) (optional)
+    chat_id = 'chat_id_example' # str | Recipient chat ID: phone@c.us, group@g.us, or BSUID@lid (optional)
     phone = 56 # int | Phone number starting with country code (alternative to chatId) (optional)
+    category = 'category_example' # str | Optional Direct Send category. Direct Send is in beta: Meta has not enabled it on every business portfolio. `utility` or `authentication` enables it. `authentication` is part of that beta and is not recommended. Omit or `service` keeps a normal service message (and the marketing auto-template outside the 24-hour window). `marketing` is rejected.  (optional)
+    direct_send = one_msg_sdk.SendMessageRequestDirectSend() # SendMessageRequestDirectSend |  (optional)
 
     try:
         # Send a Message
-        api_response = api_instance.send_message(token, body, quoted_msg_id=quoted_msg_id, chat_id=chat_id, phone=phone)
+        api_response = api_instance.send_message(token, body, quoted_msg_id=quoted_msg_id, chat_id=chat_id, phone=phone, category=category, direct_send=direct_send)
         print("The response of MessagingApi->send_message:\n")
         pprint(api_response)
     except Exception as e:
@@ -1622,8 +1862,10 @@ Name | Type | Description  | Notes
  **token** | **str**| JWT token or API key for authorization | 
  **body** | **str**| Message text, UTF-8 or UTF-16 string with emoji | 
  **quoted_msg_id** | **str**| Message ID to quote/reply to (Cloud API wamid) | [optional] 
- **chat_id** | **str**| Chat ID in format: phone@c.us (individual) or phone@g.us (group) | [optional] 
+ **chat_id** | **str**| Recipient chat ID: phone@c.us, group@g.us, or BSUID@lid | [optional] 
  **phone** | **int**| Phone number starting with country code (alternative to chatId) | [optional] 
+ **category** | **str**| Optional Direct Send category. Direct Send is in beta: Meta has not enabled it on every business portfolio. &#x60;utility&#x60; or &#x60;authentication&#x60; enables it. &#x60;authentication&#x60; is part of that beta and is not recommended. Omit or &#x60;service&#x60; keeps a normal service message (and the marketing auto-template outside the 24-hour window). &#x60;marketing&#x60; is rejected.  | [optional] 
+ **direct_send** | [**SendMessageRequestDirectSend**](SendMessageRequestDirectSend.md)|  | [optional] 
 
 ### Return type
 
@@ -1858,9 +2100,15 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **send_product**
-> MessageSentResponse send_product(token, request_body=request_body)
+> MessageSentResponse send_product(token, send_product_request)
 
 Send a Product
+
+Send a single catalog product or a product list.
+Destination is `chatId` or `phone`. `action` is required:
+- single product: `{ "catalog_id": "...", "product_retailer_id": "..." }`
+- product list: `{ "catalog_id": "...", "sections": [{ "title": "...", "product_items": [{ "product_retailer_id": "..." }] }] }`
+
 
 ### Example
 
@@ -1869,6 +2117,7 @@ Send a Product
 ```python
 import one_msg_sdk
 from one_msg_sdk.models.message_sent_response import MessageSentResponse
+from one_msg_sdk.models.send_product_request import SendProductRequest
 from one_msg_sdk.rest import ApiException
 from pprint import pprint
 
@@ -1894,11 +2143,11 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = one_msg_sdk.MessagingApi(api_client)
     token = 'token_example' # str | JWT token or API key for authorization
-    request_body = None # Dict[str, object] |  (optional)
+    send_product_request = {"chatId":"12020721369@c.us","body":"Have a look","action":{"catalog_id":"448008021021719","product_retailer_id":"0001"}} # SendProductRequest | 
 
     try:
         # Send a Product
-        api_response = api_instance.send_product(token, request_body=request_body)
+        api_response = api_instance.send_product(token, send_product_request)
         print("The response of MessagingApi->send_product:\n")
         pprint(api_response)
     except Exception as e:
@@ -1913,7 +2162,7 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **str**| JWT token or API key for authorization | 
- **request_body** | [**Dict[str, object]**](object.md)|  | [optional] 
+ **send_product_request** | [**SendProductRequest**](SendProductRequest.md)|  | 
 
 ### Return type
 

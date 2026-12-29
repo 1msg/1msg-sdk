@@ -13,7 +13,9 @@ Method | HTTP request | Description
 
 Get Profile Info
 
-Get WhatsApp Business Account profile information
+Return the WhatsApp Business profile for this channel: About, address,
+description, email, phone, websites, industry (`vertical`), and profile photo URL.
+
 
 ### Example
 
@@ -90,7 +92,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_me**
-> Dict[str, object] update_me(token, update_me_request=update_me_request)
+> UpdateMe200Response update_me(token, update_me_request)
 
 Update profile info
 
@@ -105,6 +107,7 @@ Blocked when the channel subscription limit is exceeded.
 
 ```python
 import one_msg_sdk
+from one_msg_sdk.models.update_me200_response import UpdateMe200Response
 from one_msg_sdk.models.update_me_request import UpdateMeRequest
 from one_msg_sdk.rest import ApiException
 from pprint import pprint
@@ -131,11 +134,11 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = one_msg_sdk.ProfileApi(api_client)
     token = 'token_example' # str | JWT token or API key for authorization
-    update_me_request = one_msg_sdk.UpdateMeRequest() # UpdateMeRequest |  (optional)
+    update_me_request = {"about":"Available 9–18","email":"support@example.com"} # UpdateMeRequest | 
 
     try:
         # Update profile info
-        api_response = api_instance.update_me(token, update_me_request=update_me_request)
+        api_response = api_instance.update_me(token, update_me_request)
         print("The response of ProfileApi->update_me:\n")
         pprint(api_response)
     except Exception as e:
@@ -150,11 +153,11 @@ with one_msg_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **token** | **str**| JWT token or API key for authorization | 
- **update_me_request** | [**UpdateMeRequest**](UpdateMeRequest.md)|  | [optional] 
+ **update_me_request** | [**UpdateMeRequest**](UpdateMeRequest.md)|  | 
 
 ### Return type
 
-**Dict[str, object]**
+[**UpdateMe200Response**](UpdateMe200Response.md)
 
 ### Authorization
 
