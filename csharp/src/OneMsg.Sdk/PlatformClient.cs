@@ -47,8 +47,15 @@ namespace OneMsg.Sdk
             }
             var request = new HttpRequestMessage(new HttpMethod(spec.Method), endpoint);
             request.Headers.TryAddWithoutValidation("Authorization", "Bearer " + ApiKey);
-            request.Headers.TryAddWithoutValidation("Accept", "application/json");
-            if (body != null) request.Content = new StringContent(JsonConvert.SerializeObject(body), Encoding.UTF8, "application/json");
+            request.Headers.TryAddWithoutValidation("Accept", spec.Text ? "*/*" : "application/json");
+            if (body != null && spec.Upload.Length > 0)
+            {
+                var form = new MultipartFormDataContent();
+                var part = new StringContent(body as string ?? JsonConvert.SerializeObject(body), Encoding.UTF8, "text/csv");
+                form.Add(part, spec.Upload, spec.Upload + ".csv");
+                request.Content = form;
+            }
+            else if (body != null) request.Content = new StringContent(JsonConvert.SerializeObject(body), Encoding.UTF8, "application/json");
             var response = await http.SendAsync(request);
             var text = await response.Content.ReadAsStringAsync();
             if (!response.IsSuccessStatusCode) throw new PlatformError((int)response.StatusCode, text);
@@ -98,10 +105,32 @@ namespace OneMsg.Sdk
         public Task<string> listCampaignAnalyticsRecipientsAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("listCampaignAnalyticsRecipients", path, query, body); }
         public Task<string> listCampaignAnalyticsRepliesAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("listCampaignAnalyticsReplies", path, query, body); }
         public Task<string> listCampaignAnalyticsErrorsAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("listCampaignAnalyticsErrors", path, query, body); }
+        public Task<string> previewCampaignSegmentAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("previewCampaignSegment", path, query, body); }
+        public Task<string> materializeCampaignSegmentAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("materializeCampaignSegment", path, query, body); }
+        public Task<string> importCampaignSegmentFromRulesAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("importCampaignSegmentFromRules", path, query, body); }
+        public Task<string> downloadCampaignSegmentMembersTemplateAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("downloadCampaignSegmentMembersTemplate", path, query, body); }
+        public Task<string> exportCampaignSegmentMembersAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("exportCampaignSegmentMembers", path, query, body); }
+        public Task<string> importCampaignSegmentMembersAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("importCampaignSegmentMembers", path, query, body); }
+        public Task<string> listCampaignStoplistAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("listCampaignStoplist", path, query, body); }
+        public Task<string> addCampaignStoplistEntryAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("addCampaignStoplistEntry", path, query, body); }
+        public Task<string> removeCampaignStoplistEntryAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("removeCampaignStoplistEntry", path, query, body); }
+        public Task<string> listCampaignStoplistKeywordsAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("listCampaignStoplistKeywords", path, query, body); }
+        public Task<string> addCampaignStoplistKeywordAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("addCampaignStoplistKeyword", path, query, body); }
+        public Task<string> deleteCampaignStoplistKeywordAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("deleteCampaignStoplistKeyword", path, query, body); }
+        public Task<string> getCampaignStoplistSettingsAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("getCampaignStoplistSettings", path, query, body); }
+        public Task<string> updateCampaignStoplistSettingsAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("updateCampaignStoplistSettings", path, query, body); }
+        public Task<string> downloadCampaignCostExpensesAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("downloadCampaignCostExpenses", path, query, body); }
+        public Task<string> listCampaignCostExpensesAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("listCampaignCostExpenses", path, query, body); }
+        public Task<string> forecastCampaignCostAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("forecastCampaignCost", path, query, body); }
+        public Task<string> getCampaignCostActualAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("getCampaignCostActual", path, query, body); }
+        public Task<string> retryFailedCampaignAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("retryFailedCampaign", path, query, body); }
+        public Task<string> validateCampaignVariablesAsync(IDictionary<string, string> path = null, IDictionary<string, string> query = null, object body = null) { return CallAsync("validateCampaignVariables", path, query, body); }
 
         private class Op
         {
-            public Op(string method, string path, string[] pathParams) { Method = method; Path = path; PathParams = pathParams; }
+            public Op(string method, string path, string[] pathParams, string upload, bool text) { Method = method; Path = path; PathParams = pathParams; Upload = upload; Text = text; }
+            public string Upload { get; }
+            public bool Text { get; }
             public string Method { get; }
             public string Path { get; }
             public string[] PathParams { get; }
@@ -109,49 +138,69 @@ namespace OneMsg.Sdk
 
         private static readonly Dictionary<string, Op> Operations = new Dictionary<string, Op>
         {
-            { "listInboxChannels", new Op("GET", "/api/v1/inbox/channels", new string[] {  }) },
-            { "listInboxChannelAssignees", new Op("GET", "/api/v1/inbox/channels/{channelId}/assignees", new string[] { "channelId" }) },
-            { "listInboxConversations", new Op("GET", "/api/v1/inbox/conversations", new string[] {  }) },
-            { "searchInboxConversations", new Op("GET", "/api/v1/inbox/conversations/search", new string[] {  }) },
-            { "countInboxConversations", new Op("GET", "/api/v1/inbox/conversations/counts", new string[] {  }) },
-            { "getInboxConversation", new Op("GET", "/api/v1/inbox/conversations/{conversationId}", new string[] { "conversationId" }) },
-            { "updateInboxConversationStatus", new Op("PATCH", "/api/v1/inbox/conversations/{conversationId}/status", new string[] { "conversationId" }) },
-            { "updateInboxConversationAssignee", new Op("PATCH", "/api/v1/inbox/conversations/{conversationId}/assignee", new string[] { "conversationId" }) },
-            { "listInboxConversationMessages", new Op("GET", "/api/v1/inbox/conversations/{conversationId}/messages", new string[] { "conversationId" }) },
-            { "blockInboxContact", new Op("POST", "/api/v1/inbox/conversations/{conversationId}/block", new string[] { "conversationId" }) },
-            { "unblockInboxContact", new Op("POST", "/api/v1/inbox/conversations/{conversationId}/unblock", new string[] { "conversationId" }) },
-            { "renameInboxConversation", new Op("PATCH", "/api/v1/inbox/conversations/{conversationId}/title", new string[] { "conversationId" }) },
-            { "listInboxContacts", new Op("GET", "/api/v1/inbox/contacts", new string[] {  }) },
-            { "getInboxWebhook", new Op("GET", "/api/v1/inbox/webhook", new string[] {  }) },
-            { "setInboxWebhook", new Op("PUT", "/api/v1/inbox/webhook", new string[] {  }) },
-            { "deleteInboxWebhook", new Op("DELETE", "/api/v1/inbox/webhook", new string[] {  }) },
-            { "rotateInboxWebhookSecret", new Op("POST", "/api/v1/inbox/webhook/secret", new string[] {  }) },
-            { "listCampaignSegments", new Op("GET", "/api/v1/campaigns/segments", new string[] {  }) },
-            { "createCampaignSegment", new Op("POST", "/api/v1/campaigns/segments", new string[] {  }) },
-            { "getCampaignSegment", new Op("GET", "/api/v1/campaigns/segments/{segmentId}", new string[] { "segmentId" }) },
-            { "updateCampaignSegment", new Op("PATCH", "/api/v1/campaigns/segments/{segmentId}", new string[] { "segmentId" }) },
-            { "deleteCampaignSegment", new Op("DELETE", "/api/v1/campaigns/segments/{segmentId}", new string[] { "segmentId" }) },
-            { "listCampaignSegmentMembers", new Op("GET", "/api/v1/campaigns/segments/{segmentId}/members", new string[] { "segmentId" }) },
-            { "addCampaignSegmentMembers", new Op("POST", "/api/v1/campaigns/segments/{segmentId}/members", new string[] { "segmentId" }) },
-            { "replaceCampaignSegmentMembers", new Op("PUT", "/api/v1/campaigns/segments/{segmentId}/members", new string[] { "segmentId" }) },
-            { "removeCampaignSegmentMembers", new Op("DELETE", "/api/v1/campaigns/segments/{segmentId}/members", new string[] { "segmentId" }) },
-            { "updateCampaignSegmentMember", new Op("PATCH", "/api/v1/campaigns/segments/{segmentId}/members/{memberId}", new string[] { "segmentId", "memberId" }) },
-            { "listCampaigns", new Op("GET", "/api/v1/campaigns", new string[] {  }) },
-            { "createCampaign", new Op("POST", "/api/v1/campaigns", new string[] {  }) },
-            { "getCampaign", new Op("GET", "/api/v1/campaigns/{campaignId}", new string[] { "campaignId" }) },
-            { "updateCampaign", new Op("PATCH", "/api/v1/campaigns/{campaignId}", new string[] { "campaignId" }) },
-            { "previewCampaign", new Op("GET", "/api/v1/campaigns/{campaignId}/preview", new string[] { "campaignId" }) },
-            { "sendCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/send", new string[] { "campaignId" }) },
-            { "scheduleCampaign", new Op("PATCH", "/api/v1/campaigns/{campaignId}/schedule", new string[] { "campaignId" }) },
-            { "unscheduleCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/unschedule", new string[] { "campaignId" }) },
-            { "pauseCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/pause", new string[] { "campaignId" }) },
-            { "resumeCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/resume", new string[] { "campaignId" }) },
-            { "completeCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/complete", new string[] { "campaignId" }) },
-            { "testCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/test", new string[] { "campaignId" }) },
-            { "getCampaignAnalytics", new Op("GET", "/api/v1/campaigns/{campaignId}/analytics", new string[] { "campaignId" }) },
-            { "listCampaignAnalyticsRecipients", new Op("GET", "/api/v1/campaigns/{campaignId}/analytics/recipients", new string[] { "campaignId" }) },
-            { "listCampaignAnalyticsReplies", new Op("GET", "/api/v1/campaigns/{campaignId}/analytics/replies", new string[] { "campaignId" }) },
-            { "listCampaignAnalyticsErrors", new Op("GET", "/api/v1/campaigns/{campaignId}/analytics/errors", new string[] { "campaignId" }) },
+            { "listInboxChannels", new Op("GET", "/api/v1/inbox/channels", new string[] {  }, "", false) },
+            { "listInboxChannelAssignees", new Op("GET", "/api/v1/inbox/channels/{channelId}/assignees", new string[] { "channelId" }, "", false) },
+            { "listInboxConversations", new Op("GET", "/api/v1/inbox/conversations", new string[] {  }, "", false) },
+            { "searchInboxConversations", new Op("GET", "/api/v1/inbox/conversations/search", new string[] {  }, "", false) },
+            { "countInboxConversations", new Op("GET", "/api/v1/inbox/conversations/counts", new string[] {  }, "", false) },
+            { "getInboxConversation", new Op("GET", "/api/v1/inbox/conversations/{conversationId}", new string[] { "conversationId" }, "", false) },
+            { "updateInboxConversationStatus", new Op("PATCH", "/api/v1/inbox/conversations/{conversationId}/status", new string[] { "conversationId" }, "", false) },
+            { "updateInboxConversationAssignee", new Op("PATCH", "/api/v1/inbox/conversations/{conversationId}/assignee", new string[] { "conversationId" }, "", false) },
+            { "listInboxConversationMessages", new Op("GET", "/api/v1/inbox/conversations/{conversationId}/messages", new string[] { "conversationId" }, "", false) },
+            { "blockInboxContact", new Op("POST", "/api/v1/inbox/conversations/{conversationId}/block", new string[] { "conversationId" }, "", false) },
+            { "unblockInboxContact", new Op("POST", "/api/v1/inbox/conversations/{conversationId}/unblock", new string[] { "conversationId" }, "", false) },
+            { "renameInboxConversation", new Op("PATCH", "/api/v1/inbox/conversations/{conversationId}/title", new string[] { "conversationId" }, "", false) },
+            { "listInboxContacts", new Op("GET", "/api/v1/inbox/contacts", new string[] {  }, "", false) },
+            { "getInboxWebhook", new Op("GET", "/api/v1/inbox/webhook", new string[] {  }, "", false) },
+            { "setInboxWebhook", new Op("PUT", "/api/v1/inbox/webhook", new string[] {  }, "", false) },
+            { "deleteInboxWebhook", new Op("DELETE", "/api/v1/inbox/webhook", new string[] {  }, "", false) },
+            { "rotateInboxWebhookSecret", new Op("POST", "/api/v1/inbox/webhook/secret", new string[] {  }, "", false) },
+            { "listCampaignSegments", new Op("GET", "/api/v1/campaigns/segments", new string[] {  }, "", false) },
+            { "createCampaignSegment", new Op("POST", "/api/v1/campaigns/segments", new string[] {  }, "", false) },
+            { "getCampaignSegment", new Op("GET", "/api/v1/campaigns/segments/{segmentId}", new string[] { "segmentId" }, "", false) },
+            { "updateCampaignSegment", new Op("PATCH", "/api/v1/campaigns/segments/{segmentId}", new string[] { "segmentId" }, "", false) },
+            { "deleteCampaignSegment", new Op("DELETE", "/api/v1/campaigns/segments/{segmentId}", new string[] { "segmentId" }, "", false) },
+            { "listCampaignSegmentMembers", new Op("GET", "/api/v1/campaigns/segments/{segmentId}/members", new string[] { "segmentId" }, "", false) },
+            { "addCampaignSegmentMembers", new Op("POST", "/api/v1/campaigns/segments/{segmentId}/members", new string[] { "segmentId" }, "", false) },
+            { "replaceCampaignSegmentMembers", new Op("PUT", "/api/v1/campaigns/segments/{segmentId}/members", new string[] { "segmentId" }, "", false) },
+            { "removeCampaignSegmentMembers", new Op("DELETE", "/api/v1/campaigns/segments/{segmentId}/members", new string[] { "segmentId" }, "", false) },
+            { "updateCampaignSegmentMember", new Op("PATCH", "/api/v1/campaigns/segments/{segmentId}/members/{memberId}", new string[] { "segmentId", "memberId" }, "", false) },
+            { "listCampaigns", new Op("GET", "/api/v1/campaigns", new string[] {  }, "", false) },
+            { "createCampaign", new Op("POST", "/api/v1/campaigns", new string[] {  }, "", false) },
+            { "getCampaign", new Op("GET", "/api/v1/campaigns/{campaignId}", new string[] { "campaignId" }, "", false) },
+            { "updateCampaign", new Op("PATCH", "/api/v1/campaigns/{campaignId}", new string[] { "campaignId" }, "", false) },
+            { "previewCampaign", new Op("GET", "/api/v1/campaigns/{campaignId}/preview", new string[] { "campaignId" }, "", false) },
+            { "sendCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/send", new string[] { "campaignId" }, "", false) },
+            { "scheduleCampaign", new Op("PATCH", "/api/v1/campaigns/{campaignId}/schedule", new string[] { "campaignId" }, "", false) },
+            { "unscheduleCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/unschedule", new string[] { "campaignId" }, "", false) },
+            { "pauseCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/pause", new string[] { "campaignId" }, "", false) },
+            { "resumeCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/resume", new string[] { "campaignId" }, "", false) },
+            { "completeCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/complete", new string[] { "campaignId" }, "", false) },
+            { "testCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/test", new string[] { "campaignId" }, "", false) },
+            { "getCampaignAnalytics", new Op("GET", "/api/v1/campaigns/{campaignId}/analytics", new string[] { "campaignId" }, "", false) },
+            { "listCampaignAnalyticsRecipients", new Op("GET", "/api/v1/campaigns/{campaignId}/analytics/recipients", new string[] { "campaignId" }, "", false) },
+            { "listCampaignAnalyticsReplies", new Op("GET", "/api/v1/campaigns/{campaignId}/analytics/replies", new string[] { "campaignId" }, "", false) },
+            { "listCampaignAnalyticsErrors", new Op("GET", "/api/v1/campaigns/{campaignId}/analytics/errors", new string[] { "campaignId" }, "", false) },
+            { "previewCampaignSegment", new Op("POST", "/api/v1/campaigns/segments/preview", new string[] {  }, "", false) },
+            { "materializeCampaignSegment", new Op("POST", "/api/v1/campaigns/segments/{segmentId}/materialize", new string[] { "segmentId" }, "", false) },
+            { "importCampaignSegmentFromRules", new Op("POST", "/api/v1/campaigns/segments/{segmentId}/import-from-rules", new string[] { "segmentId" }, "", false) },
+            { "downloadCampaignSegmentMembersTemplate", new Op("GET", "/api/v1/campaigns/segments/members/template", new string[] {  }, "", true) },
+            { "exportCampaignSegmentMembers", new Op("GET", "/api/v1/campaigns/segments/{segmentId}/members/export", new string[] { "segmentId" }, "", true) },
+            { "importCampaignSegmentMembers", new Op("POST", "/api/v1/campaigns/segments/{segmentId}/members/import", new string[] { "segmentId" }, "file", false) },
+            { "listCampaignStoplist", new Op("GET", "/api/v1/campaigns/stoplist", new string[] {  }, "", false) },
+            { "addCampaignStoplistEntry", new Op("POST", "/api/v1/campaigns/stoplist", new string[] {  }, "", false) },
+            { "removeCampaignStoplistEntry", new Op("DELETE", "/api/v1/campaigns/stoplist", new string[] {  }, "", false) },
+            { "listCampaignStoplistKeywords", new Op("GET", "/api/v1/campaigns/stoplist/keywords", new string[] {  }, "", false) },
+            { "addCampaignStoplistKeyword", new Op("POST", "/api/v1/campaigns/stoplist/keywords", new string[] {  }, "", false) },
+            { "deleteCampaignStoplistKeyword", new Op("DELETE", "/api/v1/campaigns/stoplist/keywords/{keywordId}", new string[] { "keywordId" }, "", false) },
+            { "getCampaignStoplistSettings", new Op("GET", "/api/v1/campaigns/stoplist/settings", new string[] {  }, "", false) },
+            { "updateCampaignStoplistSettings", new Op("PATCH", "/api/v1/campaigns/stoplist/settings", new string[] {  }, "", false) },
+            { "downloadCampaignCostExpenses", new Op("GET", "/api/v1/campaigns/cost/expenses.csv", new string[] {  }, "", true) },
+            { "listCampaignCostExpenses", new Op("GET", "/api/v1/campaigns/cost/expenses", new string[] {  }, "", false) },
+            { "forecastCampaignCost", new Op("GET", "/api/v1/campaigns/{campaignId}/cost/forecast", new string[] { "campaignId" }, "", false) },
+            { "getCampaignCostActual", new Op("GET", "/api/v1/campaigns/{campaignId}/cost/actual", new string[] { "campaignId" }, "", false) },
+            { "retryFailedCampaign", new Op("POST", "/api/v1/campaigns/{campaignId}/retry-failed", new string[] { "campaignId" }, "", false) },
+            { "validateCampaignVariables", new Op("POST", "/api/v1/campaigns/{campaignId}/validate-variables", new string[] { "campaignId" }, "", false) },
         };
     }
 }
