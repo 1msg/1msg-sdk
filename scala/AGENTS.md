@@ -10,7 +10,7 @@ package: "io.1msg:sdk-scala"
 registry: https://central.sonatype.com/artifact/io.1msg/sdk-scala_2.13
 repository: https://github.com/1msg/1msg-sdk/tree/main/scala
 language: Scala
-version: 2.0.2
+version: 2.1.0
 public_only: true
 never_mention: chat-api
 ```
@@ -743,7 +743,7 @@ responses: 200, 401, 500
 ## Metadata
 
 openapi_title: 1MSG WhatsApp Business API (Public)
-openapi_version: 2.0.0
+openapi_version: 2.1.0
 operations: 63
 package: io.1msg:sdk-scala
 registry: Maven Central

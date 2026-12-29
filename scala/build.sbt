@@ -1,4 +1,4 @@
-version := "2.0.2"
+version := "2.1.0"
 name := "sdk-scala"
 organization := "io.1msg"
 

@@ -13,7 +13,7 @@ auth, quick start, and every public operation available in the client.
 | **Platform API**          | [Inbox](https://1msg.io/docs/reference/inbox) and [Campaigns](https://1msg.io/docs/reference/campaigns) |
 | **Platform**              | [platform.1msg.io](https://platform.1msg.io/)                                                           |
 | **Support**               | support@1msg.io                                                                                         |
-| **OpenAPI version**       | 2.0.0                                                                                     |
+| **OpenAPI version**       | 2.1.0                                                                                     |
 | **Operations**            | 63                                                                                          |
 | **AI agent guide**        | [AGENTS.md](./AGENTS.md)                                                                                |
 
@@ -24,14 +24,14 @@ Inbox and Campaigns ship in this package as `PlatformClient` (Bearer API key, no
 ## Install
 
 ```scala
-libraryDependencies += "io.1msg" %% "sdk-scala" % "2.0.2"
+libraryDependencies += "io.1msg" %% "sdk-scala" % "2.1.0"
 ```
 
 ```xml
 <dependency>
   <groupId>io.1msg</groupId>
   <artifactId>sdk-scala_2.13</artifactId>
-  <version>2.0.2</version>
+  <version>2.1.0</version>
 </dependency>
 ```
 
