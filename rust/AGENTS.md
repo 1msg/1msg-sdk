@@ -10,7 +10,7 @@ package: "one-msg-sdk"
 registry: https://crates.io/crates/one-msg-sdk
 repository: https://github.com/1msg/1msg-sdk/tree/main/rust
 language: Rust
-version: 2.0.2
+version: 2.1.0
 public_only: true
 never_mention: chat-api
 ```
@@ -746,7 +746,7 @@ responses: 200, 401, 500
 ## Metadata
 
 openapi_title: 1MSG WhatsApp Business API (Public)
-openapi_version: 2.0.0
+openapi_version: 2.1.0
 operations: 63
 package: one-msg-sdk
 registry: crates.io
