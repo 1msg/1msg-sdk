@@ -5,40 +5,43 @@ Official Java SDK for the **1MSG WhatsApp Business API**.
 This document is generated from the public OpenAPI contract. It covers install,
 auth, quick start, and every public operation available in the client.
 
-| | |
-|---|---|
-| **Maven Central** | [`io.1msg:sdk`](https://central.sonatype.com/artifact/io.1msg/sdk) |
-| **Source** | [github.com/1msg/1msg-sdk/java](https://github.com/1msg/1msg-sdk/tree/main/java) |
-| **API docs** | [docs.1msg.io](https://docs.1msg.io/) |
-| **Platform** | [platform.1msg.io](https://platform.1msg.io/) |
-| **Support** | support@1msg.io |
-| **OpenAPI version** | 2.0.0 |
-| **Operations** | 63 |
-| **AI agent guide** | [AGENTS.md](./AGENTS.md) |
+|                           |                                                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| **Maven Central** | [`io.1msg:sdk`](https://central.sonatype.com/artifact/io.1msg/sdk)                                                              |
+| **Source**                | [github.com/1msg/1msg-sdk/java](https://github.com/1msg/1msg-sdk/tree/main/java)                                                                      |
+| **API docs**              | [docs.1msg.io](https://docs.1msg.io/)                                                                   |
+| **Platform API**          | [Inbox](https://1msg.io/docs/reference/inbox) and [Campaigns](https://1msg.io/docs/reference/campaigns) |
+| **Platform**              | [platform.1msg.io](https://platform.1msg.io/)                                                           |
+| **Support**               | support@1msg.io                                                                                         |
+| **OpenAPI version**       | 2.1.0                                                                                     |
+| **Operations**            | 63                                                                                          |
+| **AI agent guide**        | [AGENTS.md](./AGENTS.md)                                                                                |
+
+Inbox and Campaigns ship in this package as `PlatformClient` (Bearer API key, not the channel token). Reference: [Inbox](https://1msg.io/docs/reference/inbox) and [Campaigns](https://1msg.io/docs/reference/campaigns). CLI: `1msg inbox` and `1msg campaigns`.
 
 ---
 
 ## Install
 
 ```gradle
-implementation("io.1msg:sdk:2.0.2")
+implementation("io.1msg:sdk:2.1.0")
 ```
 
 ```xml
 <dependency>
   <groupId>io.1msg</groupId>
   <artifactId>sdk</artifactId>
-  <version>2.0.2</version>
+  <version>2.1.0</version>
 </dependency>
 ```
 
 ## Requirements
 
-| Variable | Where to get it | Example |
-|----------|-----------------|---------|
-| `baseUrl` | Platform → channel → API host | `https://api.1msg.io` |
-| `instanceId` | Platform → channel id | `ODI371267300` |
-| `token` | Platform → channel → API token | JWT or API key |
+| Variable     | Where to get it                | Example               |
+| ------------ | ------------------------------ | --------------------- |
+| `baseUrl`    | Platform → channel → API host  | `https://api.1msg.io` |
+| `instanceId` | Platform → channel id          | `ODI371267300`        |
+| `token`      | Platform → channel → API token | JWT or API key        |
 
 Use environment variables (`MSG_API_TOKEN`, `MSG_INSTANCE_ID`). Never commit tokens.
 
